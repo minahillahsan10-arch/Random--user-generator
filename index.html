@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERSONA. — Random User Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #efe8df;
+      --bg-card: #faf7f2;
+      --bg-field: #f3ede5;
+      --bg-dark: #2c1810;
+      --text-main: #231b17;
+      --text-muted: #75695f;
+      --accent-brown: #6c4327;
+      --accent-brown-hover: #54321c;
+      --accent-gold: #a66c44;
+      --border-soft: #e2d8cc;
+      --badge-bg: #e7efe9;
+      --badge-text: #2e5d40;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: #ffffff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 2.5px solid var(--text-main);
+      padding-bottom: 2px;
+      line-height: 1;
+    }
+
+    .menu-btn {
+      background: transparent;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: var(--text-main);
+      padding: 2px 8px;
+      line-height: 1;
+    }
+
+    .nav-menu {
+      display: none;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 22px;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 61px;
+      z-index: 25;
+    }
+
+    .nav-menu.open {
+      display: flex;
+    }
+
+    .nav-menu a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 44px 22px 54px;
+      background: linear-gradient(180deg, #f5efe7 0%, #ede4d8 100%);
+    }
+
+    .floating-pill {
+      position: absolute;
+      top: 24px;
+      right: -10px;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.25;
+      padding: 12px 22px 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(35, 27, 23, 0.1);
+      border: 1px solid var(--border-soft);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 50px;
+      font-weight: 700;
+      line-height: 1.04;
+      color: var(--text-main);
+      margin-bottom: 22px;
+      max-width: 460px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent-gold);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 440px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 340px;
+      padding: 16px 24px;
+      background: var(--accent-brown);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 12px;
+      padding: 13px 24px;
+      background: #f6f1ea;
+      color: var(--text-main);
+      border: 1px solid #d5cabd;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .api-note {
+      margin-top: 24px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      color: #8c8075;
+      text-transform: uppercase;
+    }
+
+    /* Feature Cards */
+    .features-section {
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 26px 24px;
+      box-shadow: 0 8px 20px rgba(35, 27, 23, 0.04);
+    }
+
+    .feature-step {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .feature-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* Dark Steps Section */
+    .dark-steps-section {
+      background: var(--bg-dark);
+      color: #ffffff;
+      padding: 46px 24px;
+    }
+
+    .dark-steps-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .dark-step {
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .dark-step:last-child {
+      border-bottom: none;
+    }
+
+    .dark-num {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: 28px;
+      color: #d39e72;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .dark-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .dark-desc {
+      font-size: 15px;
+      color: #dfd4ca;
+    }
+
+    /* Generator Card Section */
+    .generator-section {
+      padding: 44px 18px 64px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 14px 32px rgba(35, 27, 23, 0.1);
+      border-top: 4px solid #c59b76;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .profile-counter {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-badge.loading {
+      background: #fff2df;
+      color: #8a5319;
+    }
+
+    .loading-banner {
+      display: none;
+      background: #fff6e8;
+      border: 1px solid #ebd0a7;
+      color: #7c4a14;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .loading-banner.active {
+      display: block;
+    }
+
+    .hero-profile {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .avatar-ring {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      padding: 4px;
+      border: 2px solid #d4b89c;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #e6dfd5;
+    }
+
+    .mini-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .profile-name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 28px;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .profile-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border-soft);
+      margin: 18px 0;
+    }
+
+    .info-box {
+      background: var(--bg-field);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .info-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .info-value {
+      font-size: 16px;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .email-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      color: var(--text-main);
+    }
+
+    .load-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 16px 20px;
+      background: var(--accent-brown);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .load-btn:hover:not(:disabled) {
+      background: var(--accent-brown-hover);
+    }
+
+    .load-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="brand">PERSONA.</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <nav class="nav-menu" id="nav-menu">
+    <a href="#generator-section">Generate Profile</a>
+    <a href="#features-section">Features</a>
+    <a href="#how-it-works">How It Works</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="floating-pill">One click.<br />One person.</div>
+
+    <p class="eyebrow">A LITTLE DISCOVERY, EVERY TIME</p>
+    <h1 class="hero-title">Meet someone <em>new today.</em></h1>
+    <p class="hero-desc">
+      A simple, elegant way to explore randomly generated profiles. Discover a new name, a new face and a new email address with just one click.
+    </p>
+
+    <a href="#generator-section" class="btn-primary" id="hero-generate-btn">GENERATE A PROFILE</a>
+    <br />
+    <a href="#how-it-works" class="btn-secondary">HOW IT WORKS</a>
+
+    <p class="api-note">POWERED BY RANDOMUSER.ME API · LIVE PROFILE DATA</p>
+  </section>
+
+  <!-- Feature Cards -->
+  <section class="features-section" id="features-section">
+    <article class="feature-card">
+      <p class="feature-step">01 / FETCH</p>
+      <h2 class="feature-title">Live API Data</h2>
+      <p class="feature-desc">
+        Each request connects to Random User API and receives a new randomly generated profile.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <p class="feature-step">02 / DISPLAY</p>
+      <h2 class="feature-title">Clear Profile Card</h2>
+      <p class="feature-desc">
+        The profile picture, full name and email address are arranged in an easy-to-read layout.
+      </p>
+    </article>
+
+    <article class="feature-card">
+      <p class="feature-step">03 / INTERACT</p>
+      <h2 class="feature-title">One-Click Actions</h2>
+      <p class="feature-desc">
+        Load another user or copy the current email address without leaving the page.
+      </p>
+    </article>
+  </section>
+
+  <!-- Dark How It Works Section -->
+  <section class="dark-steps-section" id="how-it-works">
+    <div class="dark-steps-inner">
+      <div class="dark-step">
+        <p class="dark-num">01</p>
+        <h2 class="dark-title">Fetch Request</h2>
+        <p class="dark-desc">
+          JavaScript sends a request to the Random User API using the fetch() function.
+        </p>
+      </div>
+
+      <div class="dark-step">
+        <p class="dark-num">02</p>
+        <h2 class="dark-title">Read the Data</h2>
+        <p class="dark-desc">
+          The response is converted into JSON, then the first user is selected from the results.
+        </p>
+      </div>
+
+      <div class="dark-step">
+        <p class="dark-num">03</p>
+        <h2 class="dark-title">Update the Page</h2>
+        <p class="dark-desc">
+          DOM manipulation places the returned name, email and image inside the profile card.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Generator Card Section -->
+  <section class="generator-section" id="generator-section">
+    <div class="profile-card" aria-live="polite">
+      <div class="card-top">
+        <span class="profile-counter" id="profile-counter">RANDOM PROFILE / 001</span>
+        <span class="status-badge" id="status-badge">• PROFILE LOADED</span>
+      </div>
+
+      <div class="loading-banner" id="loading-banner">
+        Fetching random user data from API... Please wait.
+      </div>
+
+      <div class="hero-profile">
+        <div class="avatar-ring">
+          <img id="avatar" src="" alt="User profile picture" />
+        </div>
+        <div>
+          <p class="mini-eyebrow">MEET YOUR RANDOM USER</p>
+          <h2 class="profile-name" id="profile-name">Loading...</h2>
+          <p class="profile-sub" id="profile-sub">Freshly generated profile</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="info-box">
+        <div class="info-label">FULL NAME</div>
+        <div class="info-value" id="full-name">Loading...</div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-label">EMAIL ADDRESS</div>
+        <div class="email-row">
+          <div class="info-value" id="email-address">Loading...</div>
+          <button class="copy-btn" id="copy-btn" type="button">COPY</button>
+        </div>
+      </div>
+
+      <button class="load-btn" id="load-btn" type="button">LOAD ANOTHER USER ↗</button>
+    </div>
+  </section>
+
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const navMenu = document.getElementById("nav-menu");
+    const heroGenerateBtn = document.getElementById("hero-generate-btn");
+    const loadBtn = document.getElementById("load-btn");
+    const copyBtn = document.getElementById("copy-btn");
+    const loadingBanner = document.getElementById("loading-banner");
+
+    const counterEl = document.getElementById("profile-counter");
+    const statusEl = document.getElementById("status-badge");
+    const avatarEl = document.getElementById("avatar");
+    const profileNameEl = document.getElementById("profile-name");
+    const profileSubEl = document.getElementById("profile-sub");
+    const fullNameEl = document.getElementById("full-name");
+    const emailEl = document.getElementById("email-address");
+
+    let count = 0;
+
+    function formatCount(num) {
+      return `RANDOM PROFILE / ${String(num).padStart(3, "0")}`;
+    }
+
+    function setLoadingState(isLoading) {
+      loadBtn.disabled = isLoading;
+      loadingBanner.classList.toggle("active", isLoading);
+      if (isLoading) {
+        statusEl.textContent = "• LOADING...";
+        statusEl.classList.add("loading");
+        profileNameEl.textContent = "Loading user...";
+        fullNameEl.textContent = "Loading...";
+        emailEl.textContent = "Loading...";
+      } else {
+        statusEl.classList.remove("loading");
+      }
+    }
+
+    async function loadUser() {
+      count += 1;
+      counterEl.textContent = formatCount(count);
+      copyBtn.textContent = "COPY";
+      setLoadingState(true);
+
+      try {
+        const response = await fetch("https://randomuser.me/api/");
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        const user = data.results[0];
+
+        const fullName = `${user.name.first} ${user.name.last}`;
+        const email = user.email;
+        const imgUrl = user.picture.large;
+
+        const preloadImg = new Image();
+        preloadImg.onload = () => {
+          avatarEl.src = imgUrl;
+          avatarEl.alt = `${fullName} photo`;
+        };
+        preloadImg.onerror = () => {
+          avatarEl.src = imgUrl;
+        };
+        preloadImg.src = imgUrl;
+
+        profileNameEl.textContent = fullName;
+        fullNameEl.textContent = fullName;
+        emailEl.textContent = email;
+        profileSubEl.textContent = "Freshly generated profile";
+        statusEl.textContent = "• PROFILE LOADED";
+      } catch (err) {
+        statusEl.textContent = "• ERROR";
+        profileNameEl.textContent = "Load failed";
+        fullNameEl.textContent = "Try again";
+        emailEl.textContent = err.message;
+        profileSubEl.textContent = "Check connection";
+      } finally {
+        setLoadingState(false);
+      }
+    }
+
+    menuBtn.addEventListener("click", () => {
+      navMenu.classList.toggle("open");
+    });
+
+    navMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => navMenu.classList.remove("open"));
+    });
+
+    heroGenerateBtn.addEventListener("click", () => {
+      loadUser();
+    });
+
+    loadBtn.addEventListener("click", loadUser);
+
+    copyBtn.addEventListener("click", async () => {
+      const value = emailEl.textContent.trim();
+      if (!value || value === "Loading..." || value.startsWith("HTTP")) return;
+
+      try {
+        await navigator.clipboard.writeText(value);
+        copyBtn.textContent = "COPIED";
+        setTimeout(() => {
+          copyBtn.textContent = "COPY";
+        }, 1500);
+      } catch {
+        copyBtn.textContent = "FAILED";
+      }
+    });
+
+    loadUser();
+  </script>
+</body>
+  </html>
+  
